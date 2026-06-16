@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crime Intelligence Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">CI</div>
+            <div>
+                <strong>CrimeIntel</strong>
+                <span>Command Center</span>
+            </div>
+        </div>
+        <nav>
+            <button class="nav-item active" data-page="home">Dashboard</button>
+            <button class="nav-item" data-page="prediction">Crime Prediction</button>
+            <button class="nav-item" data-page="hotspots">Crime Hotspot</button>
+            <button class="nav-item" data-page="analytics">Analytics</button>
+            <button class="nav-item" data-page="models">Model Performance</button>
+            <button class="nav-item" data-page="about">About Project</button>
+        </nav>
+        <div class="sidebar-status">
+            <span class="pulse"></span>
+            Live Intelligence Layer
+        </div>
+    </aside>
+
+    <main class="shell">
+        <header class="topbar glass">
+            <div>
+                <p class="eyebrow">Enterprise Crime Analytics</p>
+                <h1 id="page-title">Dashboard Homepage</h1>
+            </div>
+            <div class="top-actions">
+                <div class="status-pill"><span></span> Models Ready</div>
+                <button id="refresh-btn" class="icon-button" title="Refresh dashboard">Refresh</button>
+            </div>
+        </header>
+
+        <section id="loading" class="loading glass">
+            <div class="loader"></div>
+            <p>Preparing intelligence workspace</p>
+        </section>
+
+        <section class="page active" id="home">
+            <div class="kpi-grid">
+                <article class="kpi glass"><span>Total Records</span><strong id="kpi-total">0</strong><small>Generated large-scale dataset</small></article>
+                <article class="kpi glass"><span>High Risk Cases</span><strong id="kpi-risk">0</strong><small>High and critical severity</small></article>
+                <article class="kpi glass"><span>Solved Rate</span><strong id="kpi-solved">0%</strong><small>Investigation closure ratio</small></article>
+                <article class="kpi glass"><span>Active Areas</span><strong id="kpi-areas">0</strong><small>Geo intelligence coverage</small></article>
+            </div>
+            <div class="grid two">
+                <article class="panel glass"><h2>Crime Trend by Month</h2><canvas id="monthChart"></canvas></article>
+                <article class="panel glass"><h2>Crime Type Distribution</h2><canvas id="typeChart"></canvas></article>
+            </div>
+            <div class="grid two uneven">
+                <article class="panel glass"><h2>Hotspot Ranking</h2><canvas id="hotspotChart"></canvas></article>
+                <article class="panel glass risk-panel">
+                    <h2>Risk Signal</h2>
+                    <div class="risk-ring"><span id="risk-score">0</span><small>Critical Share</small></div>
+                    <p>Composite severity pressure calculated from the live synthetic crime intelligence layer.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="page" id="prediction">
+            <div class="grid two">
+                <form id="prediction-form" class="panel glass form-panel">
+                    <h2>Crime Prediction</h2>
+                    <div class="form-grid">
+                        <label>Crime Type<select name="crime_type"><option>Theft</option><option>Assault</option><option>Burglary</option><option>Cyber Fraud</option><option>Robbery</option><option>Vandalism</option><option>Vehicle Crime</option><option>Public Disorder</option></select></label>
+                        <label>Area Code<select name="area_code"><option>AC-101</option><option>AC-102</option><option>AC-201</option><option>AC-202</option><option>AC-301</option><option>AC-302</option><option>AC-401</option><option>AC-501</option><option>AC-601</option><option>AC-701</option><option>AC-801</option><option>AC-901</option></select></label>
+                        <label>City<select name="city"><option>Mumbai</option><option>Bengaluru</option><option>Delhi</option><option>Kolkata</option><option>Chennai</option><option>Hyderabad</option><option>Pune</option><option>Ahmedabad</option><option>Jaipur</option></select></label>
+                        <label>State<select name="state"><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>West Bengal</option><option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option><option>Rajasthan</option></select></label>
+                        <label>Month<input name="month" type="number" min="1" max="12" value="8"></label>
+                        <label>Hour<input name="hour" type="number" min="0" max="23" value="22"></label>
+                        <label>Day<select name="day_of_week"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>
+                        <label>Weather<select name="weather"><option>Clear</option><option>Rain</option><option>Fog</option><option>Storm</option><option>Heatwave</option><option>Cold</option></select></label>
+                        <label>Population Density<input name="population_density" type="number" min="500" max="50000" value="26000"></label>
+                        <label>Police Presence<input name="police_presence" type="number" min="1" max="100" value="38"></label>
+                    </div>
+                    <button class="primary" type="submit">Run Prediction</button>
+                </form>
+                <article class="panel glass prediction-output">
+                    <h2>Prediction Results Panel</h2>
+                    <div class="severity" id="pred-severity">Awaiting Input</div>
+                    <div class="score-line"><span>Confidence</span><strong id="pred-confidence">--</strong></div>
+                    <div class="score-line"><span>Risk Score</span><strong id="pred-risk">--</strong></div>
+                    <div id="probabilities" class="probabilities"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page" id="hotspots">
+            <article class="panel glass"><h2>Geographical Hotspot Heatmap</h2><div id="heatmap" class="heatmap"></div></article>
+            <article class="panel glass"><h2>High, Medium and Low Risk Areas</h2><div class="table-wrap"><table><thead><tr><th>Area</th><th>City</th><th>Cases</th><th>Severe</th><th>Risk</th><th>Level</th></tr></thead><tbody id="hotspot-table"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="analytics">
+            <div class="grid two">
+                <article class="panel glass"><h2>Crime by Area</h2><canvas id="areaChart"></canvas></article>
+                <article class="panel glass"><h2>Crime by Day</h2><canvas id="dayChart"></canvas></article>
+                <article class="panel glass"><h2>Crime by Hour</h2><canvas id="hourChart"></canvas></article>
+                <article class="panel glass"><h2>Severity Distribution</h2><canvas id="severityChart"></canvas></article>
+            </div>
+            <article class="panel glass"><h2>Dynamic Recent Crime Table</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Area</th><th>Type</th><th>Severity</th><th>Weather</th><th>Solved</th></tr></thead><tbody id="recent-table"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="models">
+            <div class="grid two">
+                <article class="panel glass"><h2>Model Accuracy Comparison</h2><canvas id="modelChart"></canvas></article>
+                <article class="panel glass"><h2>Feature Importance</h2><div id="feature-list" class="feature-list"></div></article>
+            </div>
+            <article class="panel glass"><h2>Performance Metrics</h2><div class="table-wrap"><table><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th></tr></thead><tbody id="model-table"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="about">
+            <article class="panel glass about">
+                <h2>About Project</h2>
+                <p>This MCA major project demonstrates a production-oriented crime intelligence platform with large synthetic data generation, SQLite persistence, machine learning comparison, geospatial hotspot scoring, and an enterprise analytics interface.</p>
+                <div class="about-grid">
+                    <div><strong>Architecture</strong><span>Flask Blueprints, service layer, database layer, API layer, validation, logging, exception management.</span></div>
+                    <div><strong>Models</strong><span>XGBoost, Random Forest, and Decision Tree trained on correlated crime features.</span></div>
+                    <div><strong>Analytics</strong><span>KPI cards, trend cards, heatmaps, dynamic tables, risk indicators, and Chart.js visualizations.</span></div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
